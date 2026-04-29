@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كرويات ULTIMATE | تحدي مستحيل</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --main-color: #00ff9d; 
+            --main-hover: #00cc7d;
+            --bg-dark: #05070a; 
+            --card-bg: rgba(15, 19, 26, 0.7); 
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --danger: #ff4d4d;
+            --warning: #ffc107;
+        }
+        
+        * { box-sizing: border-box; }
+        
+        body { 
+            margin: 0; 
+            font-family: 'Tajawal', Tahoma, sans-serif; 
+            background: radial-gradient(circle at top right, #0a1128, #05070a 60%); 
+            color: white; 
+            text-align: center; 
+            direction: rtl; 
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background Elements */
+        .bg-blob {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.4;
+            animation: float 10s infinite ease-in-out alternate;
+        }
+        .blob-1 { top: -10%; left: -10%; width: 400px; height: 400px; background: #00ff9d; }
+        .blob-2 { bottom: -10%; right: -10%; width: 500px; height: 500px; background: #1a5fff; animation-delay: -5s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 50px) scale(1.1); }
+        }
+
+        .card { 
+            background: var(--card-bg); 
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            width: 700px; 
+            max-width: 92%; 
+            padding: 45px; 
+            border-radius: 30px; 
+            border: 1px solid var(--glass-border); 
+            box-shadow: 0 25px 60px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1); 
+            position: relative; 
+            z-index: 1;
+        }
+
+        .developer-tag { 
+            color: var(--main-color); 
+            font-size: 13px; 
+            margin-bottom: 25px; 
+            font-weight: 700; 
+            border: 1px solid rgba(0, 255, 157, 0.3); 
+            background: rgba(0, 255, 157, 0.05);
+            display: inline-block; 
+            padding: 8px 24px; 
+            border-radius: 50px; 
+            letter-spacing: 1px;
+            box-shadow: 0 0 20px rgba(0, 255, 157, 0.1); 
+        }
+
+        h1 { 
+            color: white; 
+            font-size: 38px; 
+            margin: 10px 0 15px; 
+            font-weight: 900;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .subtitle {
+            color: #a0aec0;
+            font-size: 16px;
+            margin-bottom: 35px;
+            line-height: 1.6;
+        }
+
+        input { 
+            background: rgba(0, 0, 0, 0.4); 
+            color: white; 
+            width: 100%; 
+            border: 1px solid var(--glass-border); 
+            padding: 20px; 
+            border-radius: 16px; 
+            outline: none; 
+            font-size: 18px; 
+            text-align: center; 
+            font-family: inherit;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: var(--main-color);
+            background: rgba(0, 255, 157, 0.02);
+            box-shadow: 0 0 0 4px rgba(0, 255, 157, 0.1);
+        }
+
+        button.primary-btn { 
+            background: linear-gradient(135deg, var(--main-color), #00cc7d); 
+            color: #000; 
+            font-weight: 900; 
+            cursor: pointer; 
+            padding: 20px 40px; 
+            border: none; 
+            border-radius: 16px; 
+            transition: all 0.3s ease; 
+            margin-top: 30px; 
+            font-size: 18px; 
+            width: 100%;
+            font-family: inherit;
+            box-shadow: 0 10px 20px rgba(0,255,157,0.2);
+        }
+
+        button.primary-btn:hover { 
+            transform: translateY(-3px); 
+            box-shadow: 0 15px 25px rgba(0,255,157,0.4); 
+        }
+
+        /* Game Screen */
+        .status-bar { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            margin-bottom: 25px; 
+            background: rgba(0,0,0,0.3);
+            padding: 15px 25px;
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .score-badge {
+            color: var(--warning); 
+            font-weight: 900;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .category-tag { 
+            background: linear-gradient(135deg, rgba(255,193,7,0.1), rgba(255,193,7,0.02)); 
+            color: var(--warning); 
+            padding: 8px 20px; 
+            border-radius: 50px; 
+            font-size: 14px; 
+            margin-bottom: 20px; 
+            display: inline-block; 
+            border: 1px solid rgba(255,193,7,0.3); 
+            font-weight: 700;
+        }
+
+        #questionText { 
+            min-height: 90px; 
+            font-size: 24px; 
+            line-height: 1.5; 
+            padding: 0; 
+            margin: 0 0 30px 0;
+            font-weight: 700;
+        }
+
+        .answers-grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 15px; 
+        }
+
+        .answers-grid button { 
+            background: rgba(0, 0, 0, 0.4); 
+            color: white; 
+            border: 1px solid var(--glass-border); 
+            padding: 20px; 
+            font-size: 16px; 
+            border-radius: 16px;
+            transition: all 0.2s ease; 
+            line-height: 1.4; 
+            font-family: inherit;
+            cursor: pointer;
+        }
+
+        .answers-grid button:hover:not(:disabled) { 
+            border-color: rgba(0,255,157,0.5); 
+            background: rgba(0,255,157,0.05); 
+            transform: translateY(-2px);
+        }
+
+        .answers-grid button.correct {
+            background: var(--main-color) !important;
+            color: #000 !important;
+            border-color: var(--main-color) !important;
+            box-shadow: 0 0 20px rgba(0,255,157,0.4);
+            transform: scale(1.02);
+        }
+
+        .answers-grid button.wrong {
+            background: var(--danger) !important;
+            color: white !important;
+            border-color: var(--danger) !important;
+            box-shadow: 0 0 20px rgba(255,77,77,0.4);
+        }
+
+        #timer-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .timer-text {
+            font-size: 20px;
+            font-weight: 900;
+            width: 40px;
+            color: white;
+        }
+
+        #timer-bar { 
+            flex-grow: 1; 
+            height: 10px; 
+            background: rgba(0,0,0,0.4); 
+            border-radius: 10px; 
+            overflow: hidden; 
+            border: 1px solid var(--glass-border);
+        }
+
+        #timer-progress { 
+            width: 100%; 
+            height: 100%; 
+            background: linear-gradient(90deg, var(--danger), var(--warning), var(--main-color)); 
+            transform-origin: right;
+            transition: transform 1s linear; 
+        }
+
+        .hidden { display: none !important; }
+
+        .animate-pop { animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.95); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        @media (max-width: 600px) {
+            .answers-grid { grid-template-columns: 1fr; }
+            .card { padding: 30px 20px; }
+            h1 { font-size: 28px; }
+            #questionText { font-size: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+
+    <div class="card animate-pop" id="mainCard">
+        <div class="developer-tag">Develop: Ismail Abu Halawa</div>
+
+        <!-- Start Screen -->
+        <div id="startScreen">
+            <h1>محرقة <span>المعلومات</span></h1>
+            <p class="subtitle">تحدي كرة القدم (مستحيل)<br>أثبت أنك موسوعة كروية حقيقية!</p>
+            <input id="playerName" placeholder="اكتب اسمك وسجل حضورك..." autocomplete="off">
+            <button class="primary-btn" onclick="Game.init()">دخول التحدي المستحيل</button>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="gameScreen" class="hidden">
+            <div class="status-bar">
+                <span id="displayUser" style="color: white; font-weight: bold; font-size: 18px;"></span>
+                <div class="score-badge">🏆 النقاط: <span id="score">0</span></div>
+            </div>
+            
+            <div id="catBox" class="category-tag"></div>
+            <h3 id="questionText"></h3>
+            
+            <div id="timer-container">
+                <div class="timer-text" id="timerCount">12</div>
+                <div id="timer-bar"><div id="timer-progress"></div></div>
+            </div>
+            
+            <div id="answersBox" class="answers-grid"></div>
+        </div>
+
+        <!-- End Screen -->
+        <div id="endScreen" class="hidden">
+            <div style="font-size: 60px; margin-bottom: 10px;">💀</div>
+            <h2 id="endMsg" style="color: var(--danger); font-size: 36px; margin: 0;">انتهت اللعبة</h2>
+            
+            <div style="background: rgba(0,0,0,0.3); border: 1px solid var(--glass-border); padding: 30px; border-radius: 20px; margin: 25px 0;">
+                <p style="font-size: 20px; color: #a0aec0; margin: 0;">نقاطك النهائية</p>
+                <span id="finalScore" style="display: block; font-size: 56px; color: var(--main-color); font-weight: 900; margin-top: 10px; text-shadow: 0 0 20px rgba(0,255,157,0.3);">0</span>
+            </div>
+            
+            <button class="primary-btn" onclick="location.reload()">إعادة التحدي</button>
+        </div>
+    </div>
+
+<script>
+const Game = {
+    user: "",
+    score: 0,
+    currentIndex: 0,
+    timer: null,
+    timeLeft: 12,
+    questionsPool: [],
+    isAnswering: false,
+
+    questions: [
+        /* 🔥 مسيرة لاعبين (مستحيل) */
+        {cat: "مسيرة لاعبين", q:"مسيرتي: سبورتينغ ➔ مان يونايتد ➔ ريال مدريد ➔ يوفنتوس ➔ مان يونايتد ➔ النصر",a:["رونالدو","ناني","فيغو","كواريسما"],c:0},
+        {cat: "مسيرة لاعبين", q:"مسيرتي: نيولز ➔ برشلونة ➔ باريس ➔ إنتر ميامي",a:["ميسي","أغويرو","دي ماريا","تياغو"],c:0},
+        {cat: "مسيرة لاعبين", q:"مسيرتي: سانتوس ➔ برشلونة ➔ باريس ➔ الهلال",a:["نيمار","روبينيو","مارسيلو","رونالدينيو"],c:0},
+        {cat: "مسيرة لاعبين", q:"مسيرتي: أياكس ➔ ريال مدريد ➔ إنتر ➔ ميلان ➔ كورينثيانز",a:["سيدورف","كاكا","ريبيري","رونالدو"],c:0},
+        {cat: "مسيرة لاعبين", q:"مسيرتي: ليفربول ➔ ريال مدريد ➔ بايرن ➔ ليفربول",a:["تشابي ألونسو","كروس","لام","شفاينشتايجر"],c:0},
+        {cat: "مسيرة لاعبين", q:"مسيرتي: أرجنتينوس ➔ بوكا ➔ برشلونة ➔ نابولي",a:["مارادونا","ريكيلمي","باتيستوتا","ميسي"],c:0},
+        {cat: "مسيرة لاعبين", q:"مسيرتي: بنفيكا ➔ ريال مدريد ➔ مان يونايتد ➔ باريس ➔ يوفنتوس",a:["دي ماريا","رونالدو","هيغواين","خاميس"],c:0},
+        {cat: "مسيرة لاعبين", q:"مسيرتي: سبورتينغ ➔ مان يونايتد ➔ ريال مدريد",a:["رونالدو","بيل","بيكهام","دي ماريا"],c:0},
+        {cat: "مسيرة لاعبين", q:"مسيرتي: جريميو ➔ باريس ➔ برشلونة ➔ باريس",a:["رونالدينيو","نيمار","ألفيش","ماركينيوس"],c:0},
+        {cat: "مسيرة لاعبين", q:"مسيرتي: ليل ➔ تشيلسي ➔ ريال مدريد",a:["هازارد","كورتوا","مودريتش","كول"],c:0},
+
+        /* 🔥 تاريخ */
+        {cat: "تاريخ", q:"أول منتخب فاز بكأس العالم خارج قارته؟",a:["البرازيل","ألمانيا","إيطاليا","الأرجنتين"],c:0},
+        {cat: "تاريخ", q:"أكثر منتخب خسر نهائي كأس العالم؟",a:["ألمانيا","الأرجنتين","هولندا","إيطاليا"],c:0},
+        {cat: "تاريخ", q:"أول نسخة كأس عالم؟",a:["1930","1934","1928","1938"],c:0},
+        {cat: "تاريخ", q:"أول فريق فاز بدوري الأبطال؟",a:["ريال مدريد","ميلان","بنفيكا","برشلونة"],c:0},
+        {cat: "تاريخ", q:"أول لاعب سجل في نهائيين مونديال؟",a:["فاوا","بيليه","زيدان","رونالدو"],c:0},
+
+        /* 🔥 أرقام */
+        {cat: "أرقام", q:"أكثر لاعب سجل بالأبطال؟",a:["رونالدو","ميسي","ليفاندوفسكي","بنزيما"],c:0},
+        {cat: "أرقام", q:"أكثر لاعب صناعة بالبريميرليغ؟",a:["جيجز","دي بروين","لامبارد","سكولز"],c:0},
+        {cat: "أرقام", q:"أكثر فريق فاز بالأبطال؟",a:["ريال مدريد","ميلان","ليفربول","بايرن"],c:0},
+        {cat: "أرقام", q:"أكثر لاعب سجل دولياً؟",a:["رونالدو","ميسي","علي دائي","بيليه"],c:0},
+        {cat: "أرقام", q:"أسرع هاتريك بالبريميرليغ؟",a:["ماني","صلاح","سون","أغويرو"],c:0},
+
+        /* 🔥 خداع */
+        {cat: "خداع", q:"لاعب لعب مع ميسي ورونالدو وإبراهيموفيتش؟",a:["بيكيه","دي ماريا","إيتو","ألفيش"],c:0},
+        {cat: "خداع", q:"نادي لم يخسر نهائي أبطال أبداً؟",a:["نوتنغهام","ريال","ليفربول","أياكس"],c:0},
+        {cat: "خداع", q:"منتخب فاز بكأس العالم بدون تعادل؟",a:["البرازيل 2002","إسبانيا 2010","فرنسا 98","ألمانيا 14"],c:0},
+        {cat: "خداع", q:"لاعب فاز بكأس العالم ولم يلعب النهائي؟",a:["بيليه","ميسي","رونالدو","زيدان"],c:0},
+
+        /* 🔥 إكمال العدد */
+        ...[
+            "من سجل هدف نهائي 2014؟|غوتزه|مولر|كلوزه|أوزيل|0",
+            "أكثر لاعب فاز بالأبطال؟|رونالدو|مارسيلو|مالديني|بنزيما|1",
+            "أول فريق إنجليزي فاز بالأبطال؟|مان يونايتد|ليفربول|تشيلسي|نوتنغهام|0",
+            "أكثر لاعب سجل هاتريك بالأبطال؟|رونالدو|ميسي|هالاند|ليفاندوفسكي|0",
+            "أكثر فريق سجل أهداف بتاريخ الأبطال؟|ريال مدريد|برشلونة|بايرن|ميلان|0",
+            "من سجل هدف فوز إسبانيا 2010؟|إنييستا|تشافي|فيا|توريس|0",
+            "أكثر لاعب طرد في الليغا؟|راموس|بيبي|ألفيش|غودين|0",
+            "أكثر نادي فاز بالدوري الإيطالي؟|يوفنتوس|ميلان|إنتر|روما|0",
+            "أكثر لاعب مشاركة بالأبطال؟|كاسياس|رونالدو|ميسي|راموس|0",
+            "أكثر منتخب فاز كوبا أمريكا؟|البرازيل|الأرجنتين|الأوروغواي|تشيلي|2"
+        ].map(q=>{
+            let p=q.split("|");
+            return {cat: "منوعة", q:p[0], a:[p[1],p[2],p[3],p[4]], c:+p[5]};
+        })
+    ],
+
+    shuffle(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+    },
+
+    init() {
+        const nameInput = document.getElementById('playerName').value.trim();
+        if(!nameInput) {
+            document.getElementById('playerName').style.borderColor = "var(--danger)";
+            setTimeout(() => document.getElementById('playerName').style.borderColor = "var(--glass-border)", 1000);
+            return;
+        }
+        this.user = nameInput;
+        
+        this.questionsPool = JSON.parse(JSON.stringify(this.questions));
+        this.shuffle(this.questionsPool);
+        
+        document.getElementById('startScreen').classList.add('hidden');
+        document.getElementById('gameScreen').classList.remove('hidden');
+        document.getElementById('gameScreen').classList.add('animate-pop');
+        document.getElementById('displayUser').innerText = "👤 " + this.user;
+        this.next();
+    },
+
+    next() {
+        this.isAnswering = false;
+        if(this.currentIndex >= this.questionsPool.length) {
+            this.end("🔥 خلصت التحدي!");
+            return;
+        }
+
+        this.currentQ = this.questionsPool[this.currentIndex];
+        this.render();
+    },
+
+    render() {
+        document.getElementById('catBox').innerText = this.currentQ.cat;
+        document.getElementById('questionText').innerText = this.currentQ.q;
+        const box = document.getElementById('answersBox');
+        box.innerHTML = "";
+        
+        // Fix: Shuffle answers while tracking the correct one
+        const originalAnswers = this.currentQ.a;
+        const correctAnswerText = originalAnswers[this.currentQ.c];
+        
+        let answersData = originalAnswers.map(text => ({
+            text: text,
+            isCorrect: text === correctAnswerText
+        }));
+
+        this.shuffle(answersData);
+        
+        answersData.forEach((ansData) => {
+            const btn = document.createElement('button');
+            btn.innerText = ansData.text;
+            btn.onclick = (e) => this.check(ansData.isCorrect, e.target, answersData);
+            box.appendChild(btn);
+        });
+
+        // Reset animations
+        document.getElementById('questionText').classList.remove('animate-pop');
+        void document.getElementById('questionText').offsetWidth;
+        document.getElementById('questionText').classList.add('animate-pop');
+
+        this.startTimer();
+    },
+
+    startTimer() {
+        this.timeLeft = 12;
+        document.getElementById('timerCount').innerText = this.timeLeft;
+        
+        const bar = document.getElementById('timer-progress');
+        bar.style.transition = 'none';
+        bar.style.transform = 'scaleX(1)';
+        
+        setTimeout(() => { 
+            bar.style.transition = 'transform 12s linear'; 
+            bar.style.transform = 'scaleX(0)'; 
+        }, 50);
+        
+        clearInterval(this.timer);
+        this.timer = setInterval(() => {
+            this.timeLeft--;
+            document.getElementById('timerCount').innerText = this.timeLeft;
+            
+            if(this.timeLeft <= 3) {
+                document.getElementById('timerCount').style.color = "var(--danger)";
+            } else {
+                document.getElementById('timerCount').style.color = "white";
+            }
+
+            if(this.timeLeft <= 0) {
+                clearInterval(this.timer);
+                this.revealCorrectAndEnd();
+            }
+        }, 1000);
+    },
+
+    check(isCorrect, clickedBtn, answersData) {
+        if(this.isAnswering) return;
+        this.isAnswering = true;
+        clearInterval(this.timer);
+
+        const buttons = document.getElementById('answersBox').children;
+        
+        // Disable all buttons
+        Array.from(buttons).forEach(b => b.disabled = true);
+
+        if(isCorrect) {
+            clickedBtn.classList.add('correct');
+            this.score += 50;
+            document.getElementById('score').innerText = this.score;
+            
+            // Pop animation for score
+            const scoreEl = document.getElementById('score');
+            scoreEl.style.transform = "scale(1.5)";
+            setTimeout(() => scoreEl.style.transform = "scale(1)", 300);
+
+            setTimeout(() => {
+                this.currentIndex++;
+                this.next();
+            }, 1000);
+        } else {
+            clickedBtn.classList.add('wrong');
+            // Find and highlight correct answer
+            Array.from(buttons).forEach((b, i) => {
+                if(answersData[i].isCorrect) b.classList.add('correct');
+            });
+            
+            setTimeout(() => {
+                this.end("❌ جواب غلط");
+            }, 1500);
+        }
+    },
+
+    revealCorrectAndEnd() {
+        this.isAnswering = true;
+        const buttons = document.getElementById('answersBox').children;
+        Array.from(buttons).forEach((b) => {
+            b.disabled = true;
+        });
+        this.end("انتهى الوقت ⏱️");
+    },
+
+    end(msg) {
+        clearInterval(this.timer);
+        document.getElementById('gameScreen').classList.add('hidden');
+        document.getElementById('endScreen').classList.remove('hidden');
+        document.getElementById('endScreen').classList.add('animate-pop');
+        document.getElementById('endMsg').innerText = msg;
+        document.getElementById('finalScore').innerText = this.score;
+    }
+};
+</script>
+</body>
+</html>
